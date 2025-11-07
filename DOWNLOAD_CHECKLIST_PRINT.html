@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Download & Deployment Checklist - Restaurant Management System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #10b981;
+        }
+        
+        h1 {
+            font-size: 28px;
+            color: #10b981;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            color: #666;
+            font-size: 14px;
+        }
+        
+        h2 {
+            font-size: 20px;
+            color: #059669;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            padding-left: 10px;
+            border-left: 4px solid #10b981;
+        }
+        
+        h3 {
+            font-size: 16px;
+            color: #047857;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+        
+        .checklist {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .checklist-item {
+            margin: 8px 0;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .checkbox {
+            width: 18px;
+            height: 18px;
+            border: 2px solid #10b981;
+            border-radius: 3px;
+            margin-right: 10px;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        
+        .checklist-item label {
+            flex: 1;
+            cursor: pointer;
+        }
+        
+        .info-box {
+            background: #f0fdf4;
+            border-left: 4px solid #10b981;
+            padding: 15px;
+            margin: 15px 0;
+        }
+        
+        .warning-box {
+            background: #fef3c7;
+            border-left: 4px solid #f59e0b;
+            padding: 15px;
+            margin: 15px 0;
+        }
+        
+        .code {
+            background: #f3f4f6;
+            padding: 12px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            margin: 10px 0;
+            overflow-x: auto;
+        }
+        
+        .file-list {
+            background: #f9fafb;
+            padding: 15px;
+            border-radius: 4px;
+            margin: 10px 0;
+        }
+        
+        .section {
+            margin-bottom: 35px;
+            page-break-inside: avoid;
+        }
+        
+        .credentials {
+            background: #eff6ff;
+            border: 1px solid #3b82f6;
+            padding: 15px;
+            border-radius: 4px;
+            margin: 15px 0;
+            text-align: center;
+        }
+        
+        .credentials strong {
+            color: #1e40af;
+        }
+        
+        footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 2px solid #e5e7eb;
+            text-align: center;
+            color: #6b7280;
+            font-size: 12px;
+        }
+        
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            
+            .container {
+                box-shadow: none;
+                padding: 20px;
+            }
+            
+            .no-print {
+                display: none;
+            }
+            
+            h2 {
+                page-break-after: avoid;
+            }
+            
+            .section {
+                page-break-inside: avoid;
+            }
+        }
+        
+        .print-button {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #10b981;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            z-index: 1000;
+        }
+        
+        .print-button:hover {
+            background: #059669;
+        }
+        
+        @media screen and (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 24px;
+            }
+            
+            h2 {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <button class="print-button no-print" onclick="window.print()">🖨️ Print Checklist</button>
+    
+    <div class="container">
+        <header>
+            <h1>📋 Download & Deployment Checklist</h1>
+            <p class="subtitle">Restaurant Management System - Complete Deployment Guide</p>
+        </header>
+
+        <div class="section">
+            <h2>✅ Pre-Download Verification</h2>
+            
+            <h3>System Requirements</h3>
+            <div class="checklist">
+                <div class="checklist-item">
+                    <input type="checkbox" class="checkbox" id="req1">
+                    <label for="req1">Modern web browser (Chrome, Firefox, Safari, Edge)</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" class="checkbox" id="req2">
+                    <label for="req2">FTP client installed (FileZilla recommended) OR cPanel access</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" class="checkbox" id="req3">
+                    <label for="req3">Shared hosting account with cPanel/Plesk/DirectAdmin</label>
+                </div>
+            </div>
+
+            <h3>Account Access</h3>
+            <div class="checklist">
+                <div class="checklist-item">
+                    <input type="checkbox" class="checkbox" id="acc1">
+                    <label for="acc1">cPanel login URL and credentials ready</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" class="checkbox" id="acc2">
+                    <label for="acc2">FTP/SFTP credentials available</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" class="checkbox" id="acc3">
+                    <label for="acc3">Domain or subdomain name decided</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" class="checkbox" id="acc4">
+                    <label for="acc4">SSL certificate available or can install Let's Encrypt</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>📦 Files to Download</h2>
+            
+            <h3>Required Files (from dist/ folder)</h3>
+            <div class="file-list">
+                <strong>Core Files:</strong>
+                <div class="checklist">
+                    <div class="checklist-item">
+                        <input type="checkbox" class="checkbox" id="file1">
+                        <label for="file1"><code>index.html</code> - Main entry point</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" class="checkbox" id="file2">
+                        <label for="file2"><code>manifest.json</code> - PWA configuration</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" class="checkbox" id="file3">
+                        <label for="file3"><code>sw.js</code> - Service worker for offline mode</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" class="checkbox" id="file4">
+                        <label for="file4"><code>musafir-logo-192.png</code> - App icon (small)</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" class="checkbox" id="file5">
+                        <label for="file5"><code>musafir-logo-512.png</code> - App icon (large)</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" class="checkbox" id="file6">
+                        <label for="file6"><code>assets/</code> folder - All JS, CSS, and images</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <strong>Total Size:</strong> ~2-3 MB<br>
+                <strong>File Count:</strong> 16-21 files total
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>🚀 Pre-Upload Preparation</h2>
+            
+            <h3>cPanel Setup</h3>
+            <div class="checklist">
+                <div class="checklist-item">
+                    <input type="checkbox" class="checkbox" id="prep1">
+                    <label for="prep1">Chosen subdomain name (e.g., manage, app, hotel)</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" class="checkbox" id="prep2">
+                    <label for="prep2">Created subdomain in cPanel</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" class="checkbox" id="prep3">
+                    <label for="prep3">Noted document root path (e.g., /public_html/manage/)</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" class="checkbox" id="prep4">
+                    <label for="prep4">Verified subdomain is active</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>📤 Upload Process</h2>
+            
+            <h3>Upload via cPanel File Manager</h3>
+            <div class="checklist">
+                <div class="checklist-item">
+                    <input type="checkbox" class="checkbox" id="up1">
+                    <label for="up1">Logged into cPanel</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" class="checkbox" id="up2">
+                    <label for="up2">Opened File Manager</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" class="checkbox" id="up3">
+                    <label for="up3">Navigated to subdomain folder</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" class="checkbox" id="up4">
+                    <label for="up4">Uploaded ZIP file OR all files</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" class="checkbox" id="up5">
+                    <label for="up5">Extracted ZIP (if uploaded)</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" class="checkbox" id="up6">
+                    <label for="up6">Verified all files present</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>🔐 Permissions & Security</h2>
+            
+            <div class="warning-box">
+                <strong>Critical:</strong> Correct permissions are essential for security and functionality
+            </div>
+            
+            <div class="checklist">
+                <div class="checklist-item">
+                    <input type="checkbox" class="checkbox" id="perm1">
+                    <label for="perm1">Set FILES to 644 (rw-r--r--)</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" class="checkbox" id="perm2">
+                    <label for="perm2">Set FOLDERS to 755 (rwxr-xr-x)</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" class="checkbox" id="perm3">
+                    <label for="perm3">Applied recursively to all files/folders</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" class="checkbox" id="perm4">
+                    <label for="perm4">Verified NO files have 777 permissions</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>🌐 SSL/HTTPS Setup</h2>
+            
+            <div class="info-box">
+                <strong>Why HTTPS?</strong> Required for PWA features (offline mode, installation)
+            </div>
+            
+            <div class="checklist">
+                <div class="checklist-item">
+                    <input type="checkbox" class="checkbox" id="ssl1">
+                    <label for="ssl1">Located "SSL/TLS Status" in cPanel</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" class="checkbox" id="ssl2">
+                    <label for="ssl2">Clicked "Run AutoSSL" for subdomain</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" class="checkbox" id="ssl3">
+                    <label for="ssl3">Waited 2-5 minutes for installation</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" class="checkbox" id="ssl4">
+                    <label for="ssl4">Verified HTTPS works (green padlock)</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>🧪 Testing Checklist</h2>
+            
+            <h3>Basic Functionality</h3>
+            <div class="checklist">
+                <div class="checklist-item">
+                    <input type="checkbox" class="checkbox" id="test1">
+                    <label for="test1">Site loads at https://manage.yourdomain.com</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" class="checkbox" id="test2">
+                    <label for="test2">Login page displays correctly</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" class="checkbox" id="test3">
+                    <label for="test3">Successfully logged in with default credentials</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" class="checkbox" id="test4">
+                    <label for="test4">All menu pages navigate correctly</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" class="checkbox" id="test5">
+                    <label for="test5">Page refresh works (no 404 error)</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" class="checkbox" id="test6">
+                    <label for="test6">No errors in browser console (F12)</label>
+                </div>
+            </div>
+
+            <div class="credentials">
+                <strong>Default Login Credentials:</strong><br>
+                Mobile: <code>01773342344</code><br>
+                Password: <code>admin1234</code><br>
+                <em>(Change password after first login!)</em>
+            </div>
+
+            <h3>PWA Features</h3>
+            <div class="checklist">
+                <div class="checklist-item">
+                    <input type="checkbox" class="checkbox" id="pwa1">
+                    <label for="pwa1">Service worker registered (DevTools → Application)</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" class="checkbox" id="pwa2">
+                    <label for="pwa2">Offline mode works (Network → Offline)</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" class="checkbox" id="pwa3">
+                    <label for="pwa3">Mobile installation available (Add to Home Screen)</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" class="checkbox" id="pwa4">
+                    <label for="pwa4">Desktop installation works (Chrome/Edge)</label>
+                </div>
+            </div>
+
+            <h3>Functional Tests</h3>
+            <div class="checklist">
+                <div class="checklist-item">
+                    <input type="checkbox" class="checkbox" id="func1">
+                    <label for="func1">Data entry saves in localStorage</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" class="checkbox" id="func2">
+                    <label for="func2">PDF export works on Reports page</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" class="checkbox" id="func3">
+                    <label for="func3">Charts display correctly</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>📝 Post-Deployment Tasks</h2>
+            
+            <div class="checklist">
+                <div class="checklist-item">
+                    <input type="checkbox" class="checkbox" id="post1">
+                    <label for="post1">Changed default admin password</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" class="checkbox" id="post2">
+                    <label for="post2">Bookmarked site URL</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" class="checkbox" id="post3">
+                    <label for="post3">Shared URL with team members</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" class="checkbox" id="post4">
+                    <label for="post4">Documented deployment details</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" class="checkbox" id="post5">
+                    <label for="post5">Created backup of deployed files</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>🎯 Final Verification</h2>
+            
+            <div class="info-box">
+                <strong>All Green?</strong> Your deployment is complete!
+            </div>
+            
+            <div class="checklist">
+                <div class="checklist-item">
+                    <input type="checkbox" class="checkbox" id="final1">
+                    <label for="final1">All files uploaded and verified</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" class="checkbox" id="final2">
+                    <label for="final2">Permissions set correctly (644/755)</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" class="checkbox" id="final3">
+                    <label for="final3">HTTPS/SSL enabled and working</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" class="checkbox" id="final4">
+                    <label for="final4">All functionality tested and working</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" class="checkbox" id="final5">
+                    <label for="final5">PWA features tested and working</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" class="checkbox" id="final6">
+                    <label for="final6">Default password changed</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" class="checkbox" id="final7">
+                    <label for="final7">Team notified and trained</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="section" style="background: #f0fdf4; padding: 20px; border-radius: 8px; text-align: center;">
+            <h2 style="margin-top: 0; border: none; padding: 0;">🎉 Deployment Complete!</h2>
+            <p style="margin: 15px 0;">Your Restaurant Management System is now live and ready to use!</p>
+            <div class="code" style="text-align: left; margin-top: 20px;">
+                <strong>Site URL:</strong> https://manage.yourdomain.com<br>
+                <strong>Status:</strong> ✅ Active and Running<br>
+                <strong>Features:</strong> All operational
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>📞 Need Help?</h2>
+            <p><strong>Documentation References:</strong></p>
+            <ul style="margin-left: 40px; margin-top: 10px;">
+                <li><code>CPANEL_INSTALL.md</code> - Detailed step-by-step installation guide</li>
+                <li><code>SHARED_HOSTING_QUICK.md</code> - 5-minute quick start guide</li>
+                <li><code>SHARED_HOSTING_GUIDE.md</code> - Comprehensive troubleshooting</li>
+            </ul>
+        </div>
+
+        <footer>
+            <p><strong>Restaurant Management System</strong></p>
+            <p>Checklist Version 1.0 | November 2025</p>
+            <p>Print this checklist and check off items as you complete them</p>
+        </footer>
+    </div>
+</body>
+</html>

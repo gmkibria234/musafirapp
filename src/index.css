@@ -1,0 +1,104 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+.dark {
+  color-scheme: dark;
+}
+
+@layer base {
+  body {
+    @apply bg-gray-50 text-gray-900 antialiased;
+  }
+
+  .dark body {
+    @apply bg-slate-950 text-slate-100;
+  }
+}
+
+@layer utilities {
+  .dark .bg-white {
+    @apply bg-slate-900;
+  }
+
+  .dark .bg-gray-50,
+  .dark .bg-gray-100,
+  .dark .bg-gray-200 {
+    @apply bg-slate-900/80;
+  }
+
+  .dark .text-gray-900,
+  .dark .text-gray-800 {
+    @apply text-slate-100;
+  }
+
+  .dark .text-gray-700 {
+    @apply text-slate-200;
+  }
+
+  .dark .text-gray-600 {
+    @apply text-slate-300;
+  }
+
+  .dark .text-gray-500 {
+    @apply text-slate-400;
+  }
+
+  .dark .text-gray-400 {
+    @apply text-slate-500;
+  }
+
+  .dark .border-gray-100,
+  .dark .border-gray-200 {
+    @apply border-slate-800;
+  }
+
+  .dark .border-gray-300 {
+    @apply border-slate-700;
+  }
+
+  .dark .hover\:bg-gray-50:hover,
+  .dark .hover\:bg-gray-100:hover {
+    @apply bg-slate-800;
+  }
+
+  .dark .bg-indigo-100 {
+    @apply bg-indigo-900/40;
+  }
+
+  .dark .bg-blue-100 {
+    @apply bg-blue-900/40;
+  }
+
+  .dark .bg-purple-100 {
+    @apply bg-purple-900/40;
+  }
+
+  .dark .bg-green-100 {
+    @apply bg-emerald-900/40;
+  }
+
+  .dark .bg-red-100 {
+    @apply bg-rose-900/40;
+  }
+
+  .dark .text-indigo-600 {
+    @apply text-indigo-300;
+  }
+
+  .dark .text-blue-600 {
+    @apply text-blue-300;
+  }
+
+  .dark .text-green-600 {
+    @apply text-emerald-300;
+  }
+
+  .dark .text-red-600 {
+    @apply text-rose-300;
+  }
+}
